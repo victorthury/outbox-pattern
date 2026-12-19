@@ -7,4 +7,4 @@ Veja o [AGENTS.md](./AGENTS.md) para os comandos de inicialização, migrations,
 ## Testes
 
 - Unitários: `src/**/*.spec.ts` (`pnpm test`).
-- Integração: `test/**/*.int-spec.ts` (`pnpm test:integration`).
+- Integração: `test/**/*.spec.ts` (`pnpm test:integration`).
