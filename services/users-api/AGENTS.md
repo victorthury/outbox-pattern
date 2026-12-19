@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Comandos para inicializar o `order-api`. Rode tudo a partir de `services/order-api`, exceto o Docker, que roda na raiz do repo.
+Comandos para inicializar o `user-api`. Rode tudo a partir de `services/user-api`, exceto o Docker, que roda na raiz do repo.
 
 ## 1. Pré-requisitos
 

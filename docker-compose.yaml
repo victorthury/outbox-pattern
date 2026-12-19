@@ -38,9 +38,9 @@ services:
       timeout: 5s
       retries: 10
 
-  order-api:
+  user-api:
     profiles: ["apps"]
-    build: ./services/order-api
+    build: ./services/user-api
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-outbox}:${POSTGRES_PASSWORD:-outbox}@postgres:5432/${POSTGRES_DB:-outbox}
       PORT: 3000

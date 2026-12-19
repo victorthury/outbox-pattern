@@ -8,8 +8,8 @@ async function bootstrap() {
   // Swagger is served without guards, so it stays out of production.
   if (process.env.NODE_ENV !== 'production') {
     const config = new DocumentBuilder()
-      .setTitle('Order API')
-      .setDescription('Order API (outbox pattern)')
+      .setTitle('User API')
+      .setDescription('User API (outbox pattern)')
       .setVersion('1.0')
       .build();
     const documentFactory = () => SwaggerModule.createDocument(app, config);
