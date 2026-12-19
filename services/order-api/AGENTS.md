@@ -55,8 +55,8 @@ Disponível fora de produção (`NODE_ENV !== 'production'`):
 
 ```bash
 pnpm lint
-pnpm test
-pnpm test:e2e
+pnpm test               # unitários: src/**/*.spec.ts
+pnpm test:integration   # integração: test/**/*.int-spec.ts (precisa do Postgres no ar)
 ```
 
 ## Rodando tudo via Docker
