@@ -1,4 +1,4 @@
-# user-api
+# users-api
 
 API de pedidos (NestJS + Drizzle + PostgreSQL) do projeto de outbox pattern.
 
