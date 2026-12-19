@@ -4,6 +4,7 @@ import {
   jsonb,
   pgEnum,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
@@ -57,3 +58,16 @@ export const outboxUsers = pgTable(
 
 export type OutboxUser = typeof outboxUsers.$inferSelect;
 export type NewOutboxUser = typeof outboxUsers.$inferInsert;
+
+// Idempotency keys of the consumers: one row per (consumer, message) already handled.
+// The consumer inserts here in the same transaction as its work, so a redelivered
+// message hits the primary key and is skipped.
+export const processedMessages = pgTable(
+  'processed_messages',
+  {
+    consumer: text().notNull(),
+    messageId: uuid('message_id').notNull(),
+    processedAt: timestamp('processed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.consumer, t.messageId] })],
+);
